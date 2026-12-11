@@ -1,21 +1,9 @@
-/* =========================================================
-   Twin Cities Animal Rescue - Touchstone 3 Stylesheet
-   Color Palette (4 Colors):
-   - Deep Forest Teal: #0F4C3A (Headers, footer, primary headings)
-   - Rescue Mint Green: #16A372 (Accents, buttons, borders - matches logo)
-   - Soft Off-White:    #F7FAF9 (Page background)
-   - Charcoal Slate:    #1E293B (High-contrast body text)
-   Typography (2 Font Families):
-   - Headings: 'Poppins', 'Segoe UI', sans-serif
-   - Body:     'Open Sans', Arial, sans-serif
-   ========================================================= */
-
 /* Base Reset & Mobile-First Defaults */
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  }
+}
 
 body {
   font-family: 'Open Sans', Arial, sans-serif;
@@ -37,6 +25,7 @@ video {
 /* Typography Hierarchy */
 h1,
 h2,
+h3,
 legend {
   font-family: 'Poppins', 'Segoe UI', sans-serif;
   color: #0F4C3A;
@@ -133,7 +122,8 @@ section {
   box-shadow: 0 2px 8px rgba(15, 76, 58, 0.08);
 }
 
-section ul {
+section ul,
+section ol {
   margin-left: 1.25rem;
   display: flex;
   flex-direction: column;
@@ -220,6 +210,139 @@ button[type="submit"]:hover,
 button[type="submit"]:focus {
   background-color: #16A372;
 }
+.filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+.filter-btn {
+  background-color: #F7FAF9;
+  color: #0F4C3A;
+  border: 2px solid #0F4C3A;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #0F4C3A;
+  color: #FFFFFF;
+}
+
+.program-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.program-card {
+  background-color: #F7FAF9;
+  border: 2px solid #16A372;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.program-card.selected-card {
+  border-color: #0F4C3A;
+  background-color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(15, 76, 58, 0.14);
+}
+
+.program-card h3 {
+  margin: 0.4rem 0 0.5rem 0;
+}
+
+.program-badge {
+  display: inline-block;
+  background-color: #16A372;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+
+.program-meta {
+  font-size: 0.92rem;
+}
+
+.select-program-btn {
+  background-color: #0F4C3A;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.select-program-btn:hover {
+  background-color: #16A372;
+}
+
+.saved-banner,
+.status-banner {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.saved-banner,
+.status-success {
+  background-color: #F7FAF9;
+  border-left: 5px solid #16A372;
+  color: #0F4C3A;
+}
+
+.status-error {
+  background-color: #FEF2F2;
+  border-left: 5px solid #B91C1C;
+  color: #991B1B;
+}
+
+.field-error {
+  display: none;
+  color: #B91C1C;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+}
+
+.input-invalid {
+  border-color: #B91C1C !important;
+  background-color: #FEF2F2 !important;
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.secondary-btn {
+  background-color: #F7FAF9;
+  color: #0F4C3A;
+  border: 2px solid #0F4C3A;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.secondary-btn:hover {
+  background-color: #0F4C3A;
+  color: #FFFFFF;
+}
 
 /* Footer */
 footer {
@@ -244,10 +367,6 @@ footer a:hover,
 footer a:focus {
   color: #16A372;
 }
-
-/* =========================================================
-   Media Query: Tablet & Desktop Screens (768px and wider)
-   ========================================================= */
 @media (min-width: 768px) {
   header {
     padding: 2.25rem 2rem;
@@ -260,8 +379,6 @@ footer a:focus {
   h2 {
     font-size: 1.5rem;
   }
-
-  /* Switch navigation from vertical mobile stack to horizontal row */
   nav ul {
     flex-direction: row;
     justify-content: center;
@@ -285,5 +402,10 @@ footer a:focus {
   button[type="submit"] {
     width: auto;
     align-self: flex-start;
+  }
+
+  .form-actions {
+    flex-direction: row;
+    align-items: center;
   }
 }

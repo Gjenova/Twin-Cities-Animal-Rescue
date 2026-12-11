@@ -1,108 +1,147 @@
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Twin Cities Animal Rescue | Contact</title>
-	  <link rel="preconnect" href="https://fonts.googleapis.com">
-		  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-			  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-				  <link rel="stylesheet" href="styles.css">
+	<head>
+		<meta charset="UTF-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1.0">
+				<title>Twin Cities Animal Rescue | Contact</title>
+				<link rel="preconnect" href="https://fonts.googleapis.com">
+					<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+						<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+							<link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header>
-    <h1>Contact Twin Cities Animal Rescue</h1>
-    <p>Reach out to volunteer, become a foster caregiver, or ask about adopting a pet.</p>
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+	<body>
+		<header>
+			<h1>Contact Twin Cities Animal Rescue</h1>
+			<p>Reach out to volunteer, become a foster caregiver, or ask about adopting a pet.</p>
+			<nav>
+				<ul>
+					<li>
+						<a href="index.html">Home</a>
+					</li>
+					<li>
+						<a href="services.html">Services</a>
+					</li>
+					<li>
+						<a href="about.html">About</a>
+					</li>
+					<li>
+						<a href="contact.html">Contact</a>
+					</li>
+				</ul>
+			</nav>
+		</header>
 
-  <main>
-    <section>
-      <h2>Volunteer, Foster, or Adoption Interest Form</h2>
-      <p>Complete the form below and a rescue coordinator will respond within two business days.</p>
+		<main>
+			<section>
+				<h2>Volunteer, Foster, or Adoption Interest Form</h2>
+				<p>Complete the form below and a rescue coordinator will respond within two business days.</p>
 
-      <form action="#" method="post">
-        <fieldset>
-          <legend>Your Contact Information</legend>
+				<div id="restored-notice" class="saved-banner" style="display: none;"></div>
+				<div id="form-status-message" class="status-banner" style="display: none;"></div>
 
-          <p>
-            <label for="full-name">Full Name (Required):</label><br>
-            <input type="text" id="full-name" name="full_name" required minlength="2" placeholder="Jordan Taylor">
-          </p>
+				<form id="inquiry-form" action="#" method="post" novalidate="">
+					<fieldset>
+						<legend>Your Contact Information</legend>
 
-          <p>
-            <label for="email-address">Email Address (Required):</label><br>
-            <input type="email" id="email-address" name="email_address" required placeholder="jordan@example.com">
-          </p>
-        </fieldset>
+						<p>
+							<label for="full-name">Full Name (Required):</label>
+							<br>
+								<input type="text" id="full-name" name="full_name" placeholder="Jordan Taylor">
+									<span id="error-full-name" class="field-error"></span>
+								</p>
 
-        <fieldset>
-          <legend>How Would You Like to Get Involved?</legend>
+						<p>
+							<label for="email-address">Email Address (Required):</label>
+							<br>
+								<input type="email" id="email-address" name="email_address" placeholder="jordan@example.com">
+									<span id="error-email" class="field-error"></span>
+								</p>
+					</fieldset>
 
-          <p>
-            <label for="interest-type">Area of Interest (Required):</label><br>
-            <select id="interest-type" name="interest_type" required>
-              <option value="">-- Select an option --</option>
-              <option value="volunteer">Volunteer Opportunities</option>
-              <option value="foster">Foster Caregiver Program</option>
-              <option value="adoption">Adoption Information</option>
-              <option value="partner">Community Partnership / Donation</option>
-            </select>
-          </p>
+					<fieldset>
+						<legend>How Would You Like to Get Involved?</legend>
 
-          <p>
-            <label for="availability">General Availability (Required):</label><br>
-            <input type="text" id="availability" name="availability" required placeholder="e.g., Weekends, weekday evenings, or flexible">
-          </p>
+						<p>
+							<label for="interest-type">Area of Interest (Required):</label>
+							<br>
+								<select id="interest-type" name="interest_type">
+									<option value="">-- Select an option --</option>
+									<option value="volunteer">Volunteer Opportunities</option>
+									<option value="foster">Foster Caregiver Program</option>
+									<option value="adoption">Adoption Information</option>
+									<option value="partner">Community Partnership / Donation</option>
+								</select>
+								<span id="error-interest" class="field-error"></span>
+							</p>
 
-          <p>
-            <label for="pet-experience">Experience with Pets (Required):</label><br>
-            <select id="pet-experience" name="pet_experience" required>
-              <option value="">-- Select your experience level --</option>
-              <option value="none">No prior pet experience (eager to learn)</option>
-              <option value="some">Owned or cared for family pets</option>
-              <option value="extensive">Extensive experience (fostering, training, or shelter work)</option>
-            </select>
-          </p>
+						<p>
+							<label for="availability">General Availability (Required):</label>
+							<br>
+								<input type="text" id="availability" name="availability" placeholder="e.g., Weekends, weekday evenings, or flexible">
+									<span id="error-availability" class="field-error"></span>
+								</p>
 
-          <p>
-            <label for="short-message">Short Message (Required):</label><br>
-            <textarea id="short-message" name="short_message" rows="5" cols="45" required minlength="10" placeholder="Tell us about your household, any specific pets you are interested in, or questions you have."></textarea>
-          </p>
-        </fieldset>
+						<p>
+							<label for="pet-experience">Experience with Pets (Required):</label>
+							<br>
+								<select id="pet-experience" name="pet_experience">
+									<option value="">-- Select your experience level --</option>
+									<option value="none">No prior pet experience (eager to learn)</option>
+									<option value="some">Owned or cared for family pets</option>
+									<option value="extensive">Extensive experience (fostering, training, or shelter work)</option>
+								</select>
+								<span id="error-experience" class="field-error"></span>
+							</p>
 
-        <p>
-          <button type="submit">Submit Interest Form</button>
-        </p>
-      </form>
-    </section>
+						<p>
+							<label for="short-message">Short Message (Required):</label>
+							<br>
+								<textarea id="short-message" name="short_message" rows="5" cols="45" placeholder="Tell us about your household, any specific pets you are interested in, or questions you have."></textarea>
+								<span id="error-message" class="field-error"></span>
+							</p>
+					</fieldset>
 
-    <section>
-      <h2>Service Area &amp; Location</h2>
-      <p><strong>Adoption &amp; Supply Center:</strong> 742 University Ave W, Suite 110, St. Paul, MN 55104</p>
-      <p><strong>Service Area:</strong> We proudly serve adopters, foster homes, and partner shelters across the entire seven-county Twin Cities metropolitan area, including Minneapolis, St. Paul, Bloomington, Woodbury, Maple Grove, and Eagan.</p>
-      <p><strong>Phone:</strong> (651) 555-0194 | <strong>Email:</strong> info@twincitiesanimalrescue.org</p>
-    </section>
+					<div class="form-actions">
+						<button type="submit">Submit Interest Form</button>
+						<button type="button" id="clear-saved-btn" class="secondary-btn">Clear Saved Data</button>
+					</div>
+				</form>
+			</section>
 
-    <section>
-      <h2>Office &amp; Adoption Hours</h2>
-      <ul>
-        <li><strong>Monday – Tuesday:</strong> Closed to walk-ins (Scheduled foster and vet appointments only)</li>
-        <li><strong>Wednesday – Friday:</strong> 11:00 AM – 6:00 PM</li>
-        <li><strong>Saturday – Sunday:</strong> 10:00 AM – 4:00 PM</li>
-      </ul>
-    </section>
-  </main>
+			<section>
+				<h2>Service Area &amp; Location</h2>
+				<p>
+					<strong>Adoption &amp; Supply Center:</strong> 742 University Ave W, Suite 110, St. Paul, MN 55104
+				</p>
+				<p>
+					<strong>Service Area:</strong> We proudly serve adopters, foster homes, and partner shelters across the entire seven-county Twin Cities metropolitan area, including Minneapolis, St. Paul, Bloomington, Woodbury, Maple Grove, and Eagan.
+				</p>
+				<p>
+					<strong>Phone:</strong> (651) 555-0194 | <strong>Email:</strong> info@twincitiesanimalrescue.org
+				</p>
+			</section>
 
-  <footer>
-    <p>&copy; 2026 Twin Cities Animal Rescue | Minneapolis–St. Paul, MN</p>
-    <p><a href="index.html">Home</a> | <a href="about.html">About Us</a></p>
-  </footer>
-</body>
+			<section>
+				<h2>Office &amp; Adoption Hours</h2>
+				<ul>
+					<li>
+						<strong>Monday – Tuesday:</strong> Closed to walk-ins (Scheduled foster and vet appointments only)
+					</li>
+					<li>
+						<strong>Wednesday – Friday:</strong> 11:00 AM – 6:00 PM
+					</li>
+					<li>
+						<strong>Saturday – Sunday:</strong> 10:00 AM – 4:00 PM
+					</li>
+				</ul>
+			</section>
+		</main>
+
+		<footer>
+			<p>&copy; 2026 Twin Cities Animal Rescue | Minneapolis–St. Paul, MN</p>
+			<p>
+				<a href="index.html">Home</a> | <a href="about.html">About Us</a>
+			</p>
+		</footer>
+		<script src="script.js"></script>
+	</body>
 </html>
